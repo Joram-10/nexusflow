@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* NexusFlow is dark-mode only by design (Deep Dark / Cyberpunk corporate).
+       Tokens below map 1:1 to the hex spec in the design brief:
+       background #09090B, panel #18181B, border #27272A,
+       text #FAFAFA / #A1A1AA, primary #3B82F6, secondary #8B5CF6, success #10B981 */
+    --background: 240 10% 3.9%;        /* #09090B */
+    --foreground: 0 0% 98%;            /* #FAFAFA */
+
+    --card: 240 5.9% 10%;              /* #18181B */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 5.9% 10%;           /* #18181B */
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 217 91% 60%;            /* #3B82F6 */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 258 90% 66%;          /* #8B5CF6 */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;           /* #27272A */
+    --muted-foreground: 240 5% 64.9%;  /* #A1A1AA */
+
+    --accent: 240 3.7% 15.9%;          /* #27272A */
+    --accent-foreground: 0 0% 98%;
+
+    --success: 160 84% 39%;            /* #10B981 */
+    --success-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;          /* red-500, for Failed states */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 3.7% 15.9%;          /* #27272A */
+    --input: 240 3.7% 15.9%;
+    --ring: 217 91% 60%;               /* #3B82F6 */
+
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* React Flow theme overrides — bring the canvas in line with the NexusFlow
+   token system instead of the library's default light theme.            */
+/* ---------------------------------------------------------------------- */
+.react-flow {
+  --xy-background-color: #09090b;
+  --xy-edge-stroke: #3f3f46;
+  --xy-edge-stroke-selected: #3b82f6;
+  --xy-controls-button-background-color: #18181b;
+  --xy-controls-button-background-color-hover: #27272a;
+  --xy-controls-button-color: #fafafa;
+  --xy-controls-button-border-color: #27272a;
+  --xy-minimap-background-color: #18181b;
+  background-color: #09090b;
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.75;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #3b82f6;
+}
+
+.react-flow__handle {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #09090b;
+  background: #52525b;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.25);
+}
+
+.react-flow__handle-connecting {
+  background: #3b82f6 !important;
+}
+
+.react-flow__handle-valid {
+  background: #10b981 !important;
+}
+
+.react-flow__attribution {
+  background: transparent;
+  color: #52525b;
+}
+
+.react-flow__minimap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid #27272a;
+}
+
+.react-flow__controls {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid #27272a;
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid #27272a;
+}
+
+/* Subtle dot grid that reads as "engineering canvas" rather than default grey */
+.react-flow__background {
+  opacity: 0.6;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #27272a;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
